@@ -6,6 +6,8 @@ Western calorie apps don't know what a thali is. ThaliTrack does — 48 Indian d
 
 **No login. No signup. No backend.** Everything runs in your browser and your data stays on your device.
 
+**Live:** https://adityadevlops-dot.github.io/ThaliTrack/ · sample plate: https://adityadevlops-dot.github.io/ThaliTrack/#demo
+
 ![ThaliTrack hero — warm terracotta editorial layout with a steel thali](screenshots/hero.png)
 
 ## What it does
