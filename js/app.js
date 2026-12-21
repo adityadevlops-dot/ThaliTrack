@@ -202,5 +202,7 @@ let searchT; $("#search").addEventListener("input", ()=>{ clearTimeout(searchT);
 $("#vegOnly").addEventListener("change", renderFoods);
 $("#proteinOnly").addEventListener("change", renderFoods);
 renderChips(); renderFoods(); renderTray(); showPhoto(); renderHistory();
+// Shareable sample thali: open the page with #demo to preview a balanced plate.
+if (location.hash === "#demo" && !tray.length) [ {id:15,qty:2},{id:1,qty:1},{id:8,qty:1},{id:45,qty:1} ].forEach(x => addToTray(x.id, x.qty));
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
 $$(".reveal").forEach(el=>io.observe(el));
