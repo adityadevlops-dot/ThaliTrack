@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ThaliTrack — Nutrition tracking for Indian food</title>
+<meta name="description" content="Track calories, protein and macros for Indian food — dal, roti, biryani, dosa and more. Build your thali, hit your goals. No login."/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">🍛</span><span>Thali<b>Track</b></span></a>
+  <nav class="topnav">
+    <a href="#foods">Foods</a><a href="#thali">My Thali</a><a href="#history">History</a>
+  </nav>
+  <div class="top-actions">
+    <label class="goal-pill">Goal <input id="goalInput" type="number" value="2000" min="800" max="6000" step="50" aria-label="Daily calorie goal"/> kcal</label>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-copy reveal">
+    <p class="eyebrow">Made for Indian plates</p>
+    <h1>Your thali,<br/><em>actually counted.</em></h1>
+    <p class="lede">Western apps stumble on dal and roti. ThaliTrack knows 48 Indian dishes — build your plate, see calories, protein, carbs and fat update live, and log your day with a photo.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#foods">Build my thali ↓</a>
+      <button class="btn btn-ghost" id="demoBtn" type="button">See a sample thali</button>
+    </div>
+    <div class="hero-stats">
+      <div><strong>48</strong><span>Indian dishes</span></div>
+      <div><strong>0</strong><span>Signups needed</span></div>
+      <div><strong>100%</strong><span>Private — on-device</span></div>
+    </div>
+  </div>
+  <div class="hero-media reveal">
+    <img src="assets/food-16.jpg" alt="A full Indian thali with curries, breads and rice"/>
+    <figure class="float-card fc1"><img src="assets/food-3.jpg" alt="Biryani"/><figcaption><b>Hyderabadi Biryani</b><span>1 plate · 640 kcal</span></figcaption></figure>
+    <figure class="float-card fc2"><img src="assets/food-5.jpg" alt="Samosa"/><figcaption><b> Punjabi Samosa</b><span>2 pc · 262 kcal</span></figcaption></figure>
+  </div>
+</section>
+
+<main>
+  <section id="foods" class="section">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">The menu</p><h2>Pick your dishes</h2></div>
+      <div class="searchbox">
+        <input id="search" type="search" placeholder="Search dal, dosa, biryani…" aria-label="Search foods"/>
+      </div>
+    </div>
+    <div class="chips reveal" id="catChips" role="tablist" aria-label="Food categories"></div>
+    <div class="filters reveal">
+      <label><input type="checkbox" id="vegOnly"/> Veg only</label>
+      <label><input type="checkbox" id="proteinOnly"/> High protein (≥15g)</label>
+      <span id="resultCount" class="result-count"></span>
+    </div>
+    <div id="foodGrid" class="food-grid"></div>
+    <p id="noResults" class="empty hidden">No dish matches that search. Try “dal”, “roti” or clear the filters.</p>
+  </section>
+
+  <section id="thali" class="section thali-section">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Your plate</p><h2>My thali</h2></div>
+      <div class="thali-actions">
+        <button class="btn btn-ghost small" id="clearBtn" type="button">Clear thali</button>
+        <label class="btn btn-ghost small photo-btn">📸 Add photo<input id="photoInput" type="file" accept="image/*" hidden/></label>
+        <button class="btn btn-solid small" id="saveBtn" type="button">Save today’s thali</button>
+      </div>
+    </div>
+
+    <div class="thali-layout">
+      <div class="tray reveal">
+        <div id="trayEmpty" class="tray-empty">
+          <div class="tray-art">🍽️</div>
+          <p><strong>Your thali is empty.</strong><br/>Add dishes from the menu above — they’ll land here like a real steel thali.</p>
+        </div>
+        <ul id="trayList" class="tray-list"></ul>
+        <img id="mealPhoto" class="meal-photo hidden" alt="Your meal photo"/>
+      </div>
+
+      <aside class="panel reveal">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-val" id="ringVal" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="ring-center"><strong id="kcalBig">0</strong><span id="kcalGoalLabel">of 2000 kcal</span></div>
+        </div>
+        <div class="macro-bars" id="macroBars"></div>
+        <div class="donut-wrap">
+          <svg id="donut" viewBox="0 0 120 120" aria-label="Macro calorie split"></svg>
+          <ul class="donut-legend">
+            <li><i class="dot p"></i>Protein <b id="legP">0g</b></li>
+            <li><i class="dot c"></i>Carbs <b id="legC">0g</b></li>
+            <li><i class="dot f"></i>Fat <b id="legF">0g</b></li>
+          </ul>
+        </div>
+        <p id="thaliTip" class="tip">Add a protein-rich dish — dal, paneer, egg or chicken — to balance your thali.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="history" class="section">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Your week</p><h2>History &amp; streaks</h2></div>
+      <button class="btn btn-ghost small" id="clearHistory" type="button">Clear history</button>
+    </div>
+    <div class="history-grid">
+      <div class="card reveal"><h3>Last 7 days</h3><div id="weekChart" class="week-chart"></div><p class="card-note" id="weekSummary">No days logged yet — save your first thali above.</p></div>
+      <div class="card reveal"><h3>Recent days</h3><ul id="historyList" class="history-list"></ul><p class="card-note" id="historyEmpty">Saved thalies will appear here.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><strong>🍛 ThaliTrack</strong><span>Nutrition values are estimates per typical serving. Not medical advice.</span></div>
+  <span>Made with pride in India · <span id="year"></span></span>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/foods.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
