@@ -172,7 +172,7 @@ function renderHistory(){
   const max=Math.max(goal, ...days.map(d=>d.kcal), 1);
   $("#weekChart").innerHTML = days.map(d=>`
     <div class="day-col" title="${d.sub}: ${fmt(d.kcal)} kcal">
-      <div class="day-bar ${d.kcal>goal?"over":""}" style="height:${Math.max(3, d.kcal/max*82)}%"></div>
+      <div class="day-bar ${d.kcal>goal?"over":""} ${d.kcal?"":"zero"}" style="height:${d.kcal? d.kcal/max*82 : 0}%"></div>
       <span class="day-lab">${d.label}</span>
     </div>`).join("");
   const logged = days.filter(d=>d.kcal>0);
