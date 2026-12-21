@@ -34,7 +34,7 @@ python -m http.server 5173
 Deploying is a drag-and-drop on any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
 
 **Shareable sample thali:** open the site with `#demo` at the end of the URL
-(or press **“See a sample thali”**) to load a balanced 950 kcal plate.
+(or press **“See a sample thali”**) to load a balanced 920 kcal plate.
 
 ## Under the hood
 
@@ -42,7 +42,7 @@ Deploying is a drag-and-drop on any static host (GitHub Pages, Netlify, Vercel, 
 |---|---|
 | Stack | Vanilla HTML + CSS + JavaScript (no framework, no build) |
 | Fonts | Bricolage Grotesque + Inter (Google Fonts) |
-| Data | 48-dish nutrition table in `js/foods.js`, 30 verified HD food photos in `assets/` |
+| Data | 48-dish nutrition table in `js/foods.js`, 47 verified HD food photos in `assets/` |
 | Storage | `localStorage` — thali, daily goal, history, compressed meal photo |
 | Charts | Hand-built SVG rings/donut + CSS bar charts (no chart library) |
 | Design | Warm cream / terracotta / saffron palette, grain texture, offset-ink shadows, zero blue, zero glassmorphism |
@@ -72,8 +72,8 @@ Values are typical-serving estimates (IFCT-style figures) and vary with recipe, 
 - [ ] Export weekly report as an image
 
 ## Photo credits
-- Photos `assets/food-1…20` (non-adjacent IDs): [Unsplash](https://unsplash.com/license) — free to use under the Unsplash License.
-- Photos `assets/food-21…35`: CC-licensed photos from Wikimedia Commons and Flickr, found via [Openverse](https://openverse.org) (CC BY, CC BY-SA and public-domain sources). Originals retain their original licenses.
+- `assets/food-1…35` (non-adjacent IDs): [Unsplash](https://unsplash.com/license) photos and CC-licensed photos from Wikimedia Commons and Flickr, found via [Openverse](https://openverse.org) (CC BY, CC BY-SA and public-domain sources).
+- `assets/food-36…59`: dish-specific photos from Wikimedia Commons (CC BY, CC BY-SA and public domain). Originals retain their original licenses.
 - All photos were resized/compressed for the web.
 
 ## License

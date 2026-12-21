@@ -194,7 +194,7 @@ $("#goalInput").addEventListener("change", e=>{
   save(LS.goal, goal); renderPanel(); renderHistory(); toast(`Daily goal set to ${fmt(goal)} kcal`);
 });
 $("#clearBtn").onclick = ()=>{ tray=[]; persistTray(); renderTray(); toast("Thali cleared."); };
-const DEMO_THALI = [ {id:15,qty:2},{id:1,qty:1},{id:8,qty:1},{id:45,qty:1} ]; // 950 kcal · 34g protein
+const DEMO_THALI = [ {id:15,qty:2},{id:1,qty:1},{id:8,qty:1},{id:45,qty:1},{id:17,qty:1} ]; // 920 kcal · 33g protein
 $("#demoBtn").onclick = ()=>{ DEMO_THALI.forEach(x=>addToTray(x.id,x.qty)); toast("Sample thali loaded — tweak it your way!"); document.querySelector("#thali").scrollIntoView({behavior:"smooth"}); };
 
 /* ---------- init ---------- */
