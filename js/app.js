@@ -194,7 +194,8 @@ $("#goalInput").addEventListener("change", e=>{
   save(LS.goal, goal); renderPanel(); renderHistory(); toast(`Daily goal set to ${fmt(goal)} kcal`);
 });
 $("#clearBtn").onclick = ()=>{ tray=[]; persistTray(); renderTray(); toast("Thali cleared."); };
-$("#demoBtn").onclick = ()=>{ [ {id:15,qty:2},{id:1,qty:1},{id:5,qty:1},{id:45,qty:1} ].forEach(x=>addToTray(x.id,x.qty)); toast("Sample thali loaded — tweak it your way!"); document.querySelector("#thali").scrollIntoView({behavior:"smooth"}); };
+const DEMO_THALI = [ {id:15,qty:2},{id:1,qty:1},{id:8,qty:1},{id:45,qty:1} ]; // 950 kcal · 34g protein
+$("#demoBtn").onclick = ()=>{ DEMO_THALI.forEach(x=>addToTray(x.id,x.qty)); toast("Sample thali loaded — tweak it your way!"); document.querySelector("#thali").scrollIntoView({behavior:"smooth"}); };
 
 /* ---------- init ---------- */
 $("#year").textContent = new Date().getFullYear();
@@ -203,6 +204,6 @@ $("#vegOnly").addEventListener("change", renderFoods);
 $("#proteinOnly").addEventListener("change", renderFoods);
 renderChips(); renderFoods(); renderTray(); showPhoto(); renderHistory();
 // Shareable sample thali: open the page with #demo to preview a balanced plate.
-if (location.hash === "#demo" && !tray.length) [ {id:15,qty:2},{id:1,qty:1},{id:8,qty:1},{id:45,qty:1} ].forEach(x => addToTray(x.id, x.qty));
+if (location.hash === "#demo" && !tray.length) DEMO_THALI.forEach(x => addToTray(x.id, x.qty));
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
 $$(".reveal").forEach(el=>io.observe(el));
